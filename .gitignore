@@ -1,0 +1,19 @@
+## Build
+**/bin/
+**/obj/
+
+## Visual Studio / VS Code
+.vs/
+.vscode/
+
+## User-specific
+*.user
+*.suo
+
+## SQLite
+*.db
+*.db-shm
+*.db-wal
+
+## Logs
+*.log

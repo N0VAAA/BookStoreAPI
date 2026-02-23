@@ -1,0 +1,80 @@
+GET http://localhost:5023/books
+
+###
+
+GET http://localhost:5023/books/1
+
+###
+
+POST http://localhost:5023/books
+Content-Type: application/json
+
+{
+    "name": "Gone Girl",
+    "author": "Gillian Flynn",
+    "genreId": 4,
+    "price": 10.49,
+    "releaseDate": "2012-06-05"
+}
+
+###
+
+POST http://localhost:5023/books
+Content-Type: application/json
+
+{
+    "name": "Les Misérables",
+    "author": "Victor Hugo",
+    "genreId": 5,
+    "price": 13.99,
+    "releaseDate": "1862-01-01"
+}
+
+###
+
+POST http://localhost:5023/books
+Content-Type: application/json
+
+{
+    "name": "Test Book",
+    "author": "Victor Hugo",
+    "genreId": 5,
+    "price": 13.99,
+    "releaseDate": "1862-01-01"
+}
+
+
+###
+
+PUT  http://localhost:5023/books/1
+Content-Type: application/json
+
+{
+    "name": "Gone Girl",
+    "author": "Gillian Flynn",
+    "genreId": 4,
+    "price": 10.49,
+    "releaseDate": "2012-06-05"
+}
+
+###
+
+PUT  http://localhost:5023/books/2
+Content-Type: application/json
+
+{
+    "name": "Les Excecrables",
+    "author": "Victor Hugo",
+    "genreId": 5,
+    "price": 13.99,
+    "releaseDate": "1862-01-01"
+}
+
+###
+DELETE http://localhost:5023/books/3
+
+
+
+###
+
+GET http://localhost:5023/genres
