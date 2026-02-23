@@ -69,7 +69,10 @@ public static class BooksEndPoints
             );
 
             return Results.CreatedAtRoute(GetBookEndPointName, new { id = bookDto.Id }, bookDto);
-        });
+        })
+        .RequireAuthorization(policy =>
+            policy.RequireRole("admin")
+         );
 
         //PUT /books/1
         group.MapPut("/{id}", async (int id, UpdateBookDto updatedBook, BookStoreContext dbContext) =>
@@ -90,7 +93,10 @@ public static class BooksEndPoints
             await dbContext.SaveChangesAsync();
 
             return Results.NoContent();
-        });
+        })
+        .RequireAuthorization(policy =>
+            policy.RequireRole("admin")
+         );
 
 
         //DELETE /books/1
@@ -99,7 +105,10 @@ public static class BooksEndPoints
             await dbContext.Books.Where(book => book.Id == id).ExecuteDeleteAsync();
 
             return Results.NoContent();
-        });
+        })
+        .RequireAuthorization(policy =>
+            policy.RequireRole("admin")
+         );
     }
 
 }
