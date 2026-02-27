@@ -47,6 +47,11 @@ public static class BooksEndPoints
         //POST /books
         group.MapPost("/", async (CreateBookDto newBook, BookStoreContext dbContext) =>
         {
+            var genreExists = await dbContext.Genres.AnyAsync(g => g.Id == newBook.GenreId);
+            if (!genreExists)
+                return Results.BadRequest(new { error = $"GenreId {newBook.GenreId} does not exist." });
+
+
             Book book = new()
             {
                 Name = newBook.Name,
@@ -102,9 +107,10 @@ public static class BooksEndPoints
         //DELETE /books/1
         group.MapDelete("/{id}", async (int id, BookStoreContext dbContext) =>
         {
-            await dbContext.Books.Where(book => book.Id == id).ExecuteDeleteAsync();
+            var deleted = await dbContext.Books.Where(book => book.Id == id).ExecuteDeleteAsync();
 
-            return Results.NoContent();
+            return deleted == 0 ? Results.NotFound() : Results.NoContent();
+
         })
         .RequireAuthorization(policy =>
             policy.RequireRole("admin")
